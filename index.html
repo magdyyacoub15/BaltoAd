@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<!-- WEB_LINK: https://magdyyacoub15.github.io/BaltoApp/ -->
+<!-- DOWNLOAD_LINK: https://drive.google.com/file/d/1QnBNCmo5foS6uOAU1m0dubCECNrZKpoY/view?usp=drive_link -->
+<!-- WHATSAPP_LINK: https://chat.whatsapp.com/HZQmatPpF1QFF61NVxm5Um?mode=gi_t -->
+<!-- TELEGRAM_LINK: https://t.me/+Tc7-CpyO4nsyZTRk -->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BaltoPro - إدارة عيادتك بذكاء</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #00C6FF;
+      --accent: #7B2FBE;
+      --dark: #0A0E1A;
+      --card: rgba(255,255,255,0.05);
+      --glow: 0 0 30px rgba(0,198,255,0.3);
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--dark);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ── Animated BG ── */
+    .bg-anim {
+      position: fixed; inset: 0; z-index: 0;
+      background: radial-gradient(ellipse at 20% 20%, #7B2FBE33 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 80%, #00C6FF22 0%, transparent 60%),
+                  linear-gradient(135deg, #0A0E1A 0%, #0f1628 100%);
+    }
+    .bg-anim::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2300c6ff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    section { position: relative; z-index: 1; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 60px 20px 40px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #7B2FBE, #00C6FF);
+      border-radius: 50px;
+      padding: 8px 24px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 28px;
+      animation: fadeDown 0.8s ease both;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 7vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.15;
+      animation: fadeDown 1s ease 0.1s both;
+    }
+
+    .hero h1 .grad {
+      background: linear-gradient(135deg, #00C6FF, #7B2FBE);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      max-width: 680px;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: #aac;
+      margin: 24px auto 40px;
+      line-height: 1.8;
+      animation: fadeDown 1s ease 0.2s both;
+    }
+
+    .hero-btns {
+      display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+      animation: fadeDown 1s ease 0.35s both;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #00C6FF, #0072FF);
+      color: #fff;
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      font-family: 'Cairo', sans-serif;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 30px rgba(0,198,255,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(0,198,255,0.55); }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      font-family: 'Cairo', sans-serif;
+      border: 2px solid rgba(255,255,255,0.3);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      text-decoration: none;
+    }
+    .btn-outline:hover { border-color: #00C6FF; background: rgba(0,198,255,0.08); }
+
+    .hero-platforms {
+      margin-top: 40px;
+      display: flex; gap: 24px; align-items: center; justify-content: center; flex-wrap: wrap;
+      animation: fadeDown 1s ease 0.45s both;
+    }
+
+    .platform-pill {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 50px;
+      padding: 10px 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .platform-pill span.icon { font-size: 1.3rem; }
+
+    /* ── QUESTION SECTION ── */
+    .questions {
+      padding: 80px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .questions h2 {
+      text-align: center;
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      font-weight: 900;
+      margin-bottom: 48px;
+    }
+
+    .q-list { display: flex; flex-direction: column; gap: 20px; }
+
+    .q-item {
+      display: flex; gap: 20px; align-items: flex-start;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 24px 28px;
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s;
+    }
+    .q-item.visible { opacity: 1; transform: translateX(0); }
+    .q-item:hover { box-shadow: var(--glow); border-color: rgba(0,198,255,0.3); }
+
+    .q-icon {
+      font-size: 2rem;
+      min-width: 50px; height: 50px;
+      background: linear-gradient(135deg, #7B2FBE33, #00C6FF22);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .q-text { line-height: 1.8; font-size: 1.05rem; color: #cce; }
+    .q-text strong { color: #fff; }
+
+    /* ── FEATURES ── */
+    .features {
+      padding: 80px 20px;
+      text-align: center;
+    }
+    .features h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+    .features .sub { color: #aac; font-size: 1.1rem; margin-bottom: 56px; }
+
+    .feat-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .feat-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 22px;
+      padding: 36px 24px;
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s;
+    }
+    .feat-card.visible { opacity: 1; transform: translateY(0); }
+    .feat-card:hover { box-shadow: var(--glow); border-color: rgba(0,198,255,0.35); transform: translateY(-6px) !important; }
+
+    .feat-icon {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .feat-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
+    .feat-card p { color: #99aacc; font-size: 0.95rem; line-height: 1.75; }
+
+    /* ── CTA ── */
+    .cta {
+      padding: 100px 20px;
+      text-align: center;
+      position: relative;
+    }
+    .cta::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, rgba(123,47,190,0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta h2 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      margin-bottom: 20px;
+    }
+    .cta p { color: #aac; font-size: 1.15rem; margin-bottom: 40px; max-width: 600px; margin-inline: auto; }
+
+    .cta-app-icons {
+      display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+      margin-top: 40px;
+    }
+    .app-store-btn {
+      display: flex; align-items: center; gap: 12px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 16px;
+      padding: 14px 28px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      text-decoration: none;
+      color: #fff;
+    }
+    .app-store-btn:hover { background: rgba(255,255,255,0.12); transform: translateY(-3px); }
+    .app-store-btn .store-icon { font-size: 2rem; }
+    .app-store-btn .store-text { text-align: right; }
+    .app-store-btn .store-text small { display: block; font-size: 0.7rem; color: #aac; }
+    .app-store-btn .store-text strong { font-size: 1rem; }
+
+    /* ── COMMUNITY ── */
+    .community-section {
+      padding: 60px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .community-section h2 { font-size: clamp(1.6rem,4vw,2.4rem); font-weight: 900; margin-bottom: 12px; }
+    .community-section .sub { color: #aac; font-size: 1rem; margin-bottom: 40px; }
+    .community-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .comm-card {
+      border-radius: 24px;
+      padding: 40px 28px;
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .comm-card:hover { transform: translateY(-6px); }
+    .comm-card.whatsapp {
+      background: linear-gradient(135deg, rgba(37,211,102,0.15), rgba(18,140,78,0.1));
+      border: 1px solid rgba(37,211,102,0.35);
+      box-shadow: 0 0 0 0 rgba(37,211,102,0);
+    }
+    .comm-card.whatsapp:hover { box-shadow: 0 0 30px rgba(37,211,102,0.25); }
+    .comm-card.telegram {
+      background: linear-gradient(135deg, rgba(0,136,204,0.15), rgba(123,47,190,0.1));
+      border: 1px solid rgba(0,136,204,0.35);
+    }
+    .comm-card.telegram:hover { box-shadow: 0 0 30px rgba(0,136,204,0.25); }
+    .comm-icon { font-size: 3rem; margin-bottom: 14px; display: block; }
+    .comm-card h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; }
+    .comm-card p { color: #aac; line-height: 1.75; font-size: 0.95rem; margin-bottom: 24px; }
+    .btn-wa { background: linear-gradient(135deg,#25D366,#128C7E); box-shadow: 0 6px 24px rgba(37,211,102,0.35); }
+    .btn-tg { background: linear-gradient(135deg,#2CA5E0,#1877B8); box-shadow: 0 6px 24px rgba(0,136,204,0.35); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      color: #556;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    footer .logo { font-size: 1.4rem; font-weight: 900; color: #00C6FF; margin-bottom: 8px; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(0,198,255,0.4); }
+      50%       { box-shadow: 0 0 0 16px rgba(0,198,255,0); }
+    }
+    .btn-primary { animation: pulse 2.5s ease-in-out infinite; }
+    .btn-primary:hover { animation: none; }
+
+    /* Floating orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.15;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+    .orb1 { width: 400px; height: 400px; background: #7B2FBE; top: -100px; right: -100px; }
+    .orb2 { width: 300px; height: 300px; background: #00C6FF; bottom: 10%; left: -80px; animation-delay: -6s; }
+
+    @keyframes floatOrb {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(30px, 50px) scale(1.1); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .q-item { flex-direction: column; }
+      .hero-btns { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-anim"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero">
+  <div class="hero-badge">✨ الحل الأمثل لإدارة عيادتك</div>
+
+  <h1>
+    بتدور على حاجة<br/>
+    <span class="grad">تدير بيها عيادتك؟</span>
+  </h1>
+
+  <p class="hero-sub">
+    مع <strong>BaltoPro</strong> — كل اللي محتاجه في مكان واحد.
+    من السجلات الطبية والروشتات، لحين المواعيد والتواصل مع المرضى،
+    وحتى المحاسبة الكاملة للعيادة.
+  </p>
+
+  <div class="hero-btns">
+    <a href="https://magdyyacoub15.github.io/BaltoApp/" target="_blank" class="btn-primary">🌐 افتح التطبيق دلوقتي</a>
+    <a href="#features" class="btn-outline">🔍 اعرف أكتر</a>
+  </div>
+
+  <div class="hero-platforms">
+    <div class="platform-pill"><span class="icon">🌐</span> Web App</div>
+    <div class="platform-pill"><span class="icon">📱</span> Android & iPhone</div>
+    <div class="platform-pill"><span class="icon">💻</span> Windows / Mac</div>
+  </div>
+</section>
+
+<!-- ═══════════════ QUESTIONS ═══════════════ -->
+<section class="questions">
+  <h2>🤔 بتدور على إيه بالظبط؟</h2>
+  <div class="q-list">
+
+    <div class="q-item">
+      <div class="q-icon">📋</div>
+      <p class="q-text">
+        <strong>بتدور على برنامج يحفظ السجل الطبي لكل مرضاك؟</strong><br/>
+        كل التفاصيل — التشخيص، العلامات الحيوية، صور الأشعة والتحاليل، والروشتات كاملة.
+      </p>
+    </div>
+
+    <div class="q-item">
+      <div class="q-icon">💰</div>
+      <p class="q-text">
+        <strong>بتدور على حاجة تنظملك دخل ومصروفات العيادة؟</strong><br/>
+        تتبع مالي دقيق ومستمر — تعرف فين فلوسك في أي وقت وبكل تفصيلة.
+      </p>
+    </div>
+
+    <div class="q-item">
+      <div class="q-icon">📅</div>
+      <p class="q-text">
+        <strong>بتدور على حاجة ترتبلك الحجوزات ومواعيد الكشف والإعادة؟</strong><br/>
+        مع تواصل تلقائي مع المرضى — تطمن عليهم وتفكرهم بمواعيد الإعادة من غير ما تتعب.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════ FEATURES ═══════════════ -->
+<section class="features" id="features">
+  <h2>🚀 <span class="grad" style="background:linear-gradient(135deg,#00C6FF,#7B2FBE);-webkit-background-clip:text;-webkit-text-fill-color:transparent">كل ده وأكتر كمان!</span></h2>
+  <p class="sub">BaltoPro — التطبيق اللي بيفهم احتياجات الدكتور المصري</p>
+
+  <div class="feat-grid">
+    <div class="feat-card">
+      <span class="feat-icon">🏥</span>
+      <h3>سجل طبي متكامل</h3>
+      <p>احفظ كل تفاصيل مرضاك — من التشخيص للعلامات الحيوية وصور الأشعة والتحاليل</p>
+    </div>
+    <div class="feat-card">
+      <span class="feat-icon">💊</span>
+      <h3>روشتات إلكترونية</h3>
+      <p>اكتب الروشتة وابعتها مباشرة للمريض — احترافي وسريع ومنظم</p>
+    </div>
+    <div class="feat-card">
+      <span class="feat-icon">📅</span>
+      <h3>إدارة المواعيد</h3>
+      <p>جدولة الحجوزات وتذكيرات الإعادة التلقائية — مفيش موعد هيتنسى تاني</p>
+    </div>
+    <div class="feat-card">
+      <span class="feat-icon">💬</span>
+      <h3>تواصل تلقائي مع المرضى</h3>
+      <p>رسائل متابعة وتذكير تلقائية — ارتاح وسيب التطبيق يشتغل عنك</p>
+    </div>
+    <div class="feat-card">
+      <span class="feat-icon">📊</span>
+      <h3>محاسبة العيادة</h3>
+      <p>تتبع الدخل والمصروفات بشكل دقيق ومنظم — تقارير مالية في أي وقت</p>
+    </div>
+    <div class="feat-card">
+      <span class="feat-icon">☁️</span>
+      <h3>مزامنة فورية</h3>
+      <p>بياناتك متاحة على كل أجهزتك في نفس اللحظة — موبايل أو كمبيوتر</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ VIDEO ═══════════════ -->
+<section style="padding:60px 20px;text-align:center;max-width:850px;margin:0 auto;">
+  <h2 style="font-size:clamp(1.6rem,4vw,2.4rem);font-weight:900;margin-bottom:12px;">🎥 شوف التطبيق في العمل</h2>
+  <p style="color:#aac;margin-bottom:32px;font-size:1rem;">فيديو شرح مبسط لكل خصائص BaltoPro — شوف بعينك قبل ما تحمّل!</p>
+  <div style="position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(0,198,255,0.25);box-shadow:0 0 40px rgba(0,198,255,0.15);background:#0f1628;">
+    <iframe
+      src="https://drive.google.com/file/d/1TotUaPEGUt-3eiZrnvmd_cxft9Db4qUC/preview"
+      width="100%" height="460"
+      allow="autoplay"
+      style="display:block;border:none;"
+      allowfullscreen>
+    </iframe>
+  </div>
+  <div style="margin-top:24px;">
+    <a href="https://drive.google.com/file/d/1TotUaPEGUt-3eiZrnvmd_cxft9Db4qUC/view?usp=drive_link"
+       target="_blank" class="btn-primary"
+       style="display:inline-block;text-decoration:none;">
+      📺 شوف الفيديو كامل
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════════ COMMUNITY ═══════════════ -->
+<section class="community-section">
+  <h2>🤝 انضم لمجتمعنا</h2>
+  <p class="sub">تواصل معنا واتابع آخر أخبار وتحديثات BaltoPro</p>
+  <div class="community-grid">
+
+    <div class="comm-card whatsapp">
+      <span class="comm-icon">💬</span>
+      <h3>مجموعة الواتساب</h3>
+      <p>انضم لمجموعتنا على الواتساب — اسأل واقترح وتواصل مع فريقنا مباشرة!</p>
+      <a href="https://chat.whatsapp.com/HZQmatPpF1QFF61NVxm5Um?mode=gi_t" target="_blank"
+         class="btn-primary btn-wa" style="display:inline-block;text-decoration:none">
+        💬 انضم دلوقتي
+      </a>
+    </div>
+
+    <div class="comm-card telegram">
+      <span class="comm-icon">✈️</span>
+      <h3>قناة تيليجرام</h3>
+      <p>تابعنا على تيليجرام — أخبار وتحديثات وشرح مبسط لكل خصائص التطبيق!</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <a href="https://t.me/+Tc7-CpyO4nsyZTRk" target="_blank"
+           class="btn-primary btn-tg" style="display:inline-block;text-decoration:none">
+          ✈️ انضم للقناة
+        </a>
+        <a href="https://drive.google.com/file/d/1TotUaPEGUt-3eiZrnvmd_cxft9Db4qUC/view?usp=drive_link" target="_blank"
+           class="btn-outline" style="display:inline-block;text-decoration:none;padding:12px 24px;font-size:0.95rem;">
+          🎥 شوف الشرح
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════ CTA ═══════════════ -->
+<section class="cta" id="download">
+  <h2>جاهز تجرّب؟ 🎉</h2>
+  <p>حمّل BaltoPro دلوقتي واكتشف بنفسك إزاي ممكن تدير عيادتك بذكاء وراحة تامة</p>
+
+  <div class="cta-app-icons">
+    <a href="https://magdyyacoub15.github.io/BaltoApp/" target="_blank" class="app-store-btn">
+      <span class="store-icon">🌐</span>
+      <div class="store-text">
+        <small>افتح في المتصفح</small>
+        <strong>Web App</strong>
+      </div>
+    </a>
+    <a href="https://drive.google.com/file/d/1QnBNCmo5foS6uOAU1m0dubCECNrZKpoY/view?usp=drive_link" target="_blank" class="app-store-btn">
+      <span class="store-icon">📥</span>
+      <div class="store-text">
+        <small>تحميل مباشر</small>
+        <strong>Android &amp; Desktop</strong>
+      </div>
+    </a>
+    <a href="https://chat.whatsapp.com/HZQmatPpF1QFF61NVxm5Um?mode=gi_t" target="_blank" class="app-store-btn" style="border-color:rgba(37,211,102,0.3)">
+      <span class="store-icon">💬</span>
+      <div class="store-text">
+        <small>انضم للمجموعة</small>
+        <strong>WhatsApp</strong>
+      </div>
+    </a>
+    <a href="https://t.me/+Tc7-CpyO4nsyZTRk" target="_blank" class="app-store-btn" style="border-color:rgba(0,136,204,0.3)">
+      <span class="store-icon">✈️</span>
+      <div class="store-text">
+        <small>تابعنا على</small>
+        <strong>Telegram</strong>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="logo">BaltoPro</div>
+  <p>إدارة عيادتك — بذكاء واحترافية</p>
+</footer>
+
+<script>
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 120);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.q-item, .feat-card').forEach(el => observer.observe(el));
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
